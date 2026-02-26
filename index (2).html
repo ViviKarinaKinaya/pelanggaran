@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 Pendataan Pelanggaran · 10 A-L, 11 A-L, 12 A-K</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #fbeee8; /* cream lembut */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: #fffaf2;  /* putih cream */
+            border-radius: 36px;
+            box-shadow: 0 20px 45px rgba(140, 70, 50, 0.18), 0 8px 25px rgba(110, 60, 40, 0.12);
+            padding: 30px 30px 40px;
+            border: 2px solid #eac0b3;  /* pink kecoklatan */
+        }
+
+        .header {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #6b3f2e;            /* coklat tua */
+            display: inline-block;
+            background: #ffefe7;         /* pink keputihan */
+            padding: 14px 45px;
+            border-radius: 60px;
+            box-shadow: 0 7px 0 #d0a698;  /* pink-coklat */
+            border: 1px solid #ebcbbc;
+            letter-spacing: -0.3px;
+        }
+
+        .header h1 span {
+            color: #b46f5a;              /* pink gelap */
+            font-weight: 800;
+        }
+
+        .form-panel {
+            background: #fffbf7;
+            border-radius: 30px;
+            padding: 28px 25px;
+            border: 1px solid #f5d9ce;    /* cream pink */
+            box-shadow: inset 0 1px 5px #fff4ea, 0 10px 20px rgba(160, 100, 70, 0.1);
+            margin-bottom: 35px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px 25px;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+            color: #8b5e4b;                /* coklat susu */
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        .input-group input,
+        .input-group select {
+            background: #fffcf5;
+            border: 2px solid #e7cbbc;      /* cream coklat */
+            border-radius: 50px;
+            padding: 12px 22px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+            color: #4a3429;                  /* coklat tua */
+            font-weight: 500;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #cc8f7a;            /* pink-coklat */
+            box-shadow: 0 0 0 4px #fad4c7;     /* pink lembut */
+            background-color: #ffffff;
+        }
+
+        .btn-primary {
+            background: #d9aa9a;              /* dusty pink */
+            border: none;
+            border-radius: 60px;
+            padding: 12px 32px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #3f2c21;                    /* coklat gelap */
+            box-shadow: 0 8px 0 #9e7a6b, 0 4px 15px #ffded2;
+            cursor: pointer;
+            transition: 0.1s linear;
+            border: 1px solid #facbbd;
+            width: fit-content;
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #9e7a6b, 0 8px 25px #fcc7b8;
+            background: #e3b7a8;
+        }
+
+        .btn-primary:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #9e7a6b;
+        }
+
+        .btn-secondary {
+            background: #f1e2d9;              /* cream */
+            border: 2px solid #dbb9ab;
+            color: #794f3b;
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #f8ebe2;
+            border-color: #bf8e7a;
+            color: #4e3227;
+        }
+
+        .table-tools {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 18px;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: #fef3ec;
+            padding: 5px 12px 5px 22px;
+            border-radius: 60px;
+            border: 1px solid #eccec0;
+        }
+
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            width: 220px;
+            outline: none;
+            color: #4a3329;
+            font-weight: 500;
+        }
+
+        .search-wrapper input::placeholder {
+            color: #b59582;
+        }
+
+        .search-wrapper button {
+            background: #eac5bb;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 22px;
+            color: #4f362b;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #dbb1a2;
+        }
+
+        .search-wrapper button:hover {
+            background: #dbb09e;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 30px;
+            background: #fffcf5;
+            border: 2px solid #ebd3c6;
+            box-shadow: 0 10px 18px #efcfc030;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th {
+            background: #c9a18e;           /* coklat pink */
+            color: #2f1f19;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 18px 12px;
+            border-bottom: 4px solid #f6dfd3;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #f2d9cd;
+            color: #5b3f32;
+            font-weight: 500;
+            background-color: #fffaf4;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background-color: #ffe4d9;       /* pink lembut */
+            transition: 0.1s;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit {
+            background: #eacbbd;
+            border: none;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-weight: 600;
+            color: #482f24;
+            cursor: pointer;
+            border: 1px solid #cfaa99;
+        }
+
+        .btn-delete {
+            background: #ffe0d4;
+            border: 1px solid #cb9f8d;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-weight: 600;
+            color: #6b3f2e;
+            cursor: pointer;
+        }
+
+        .btn-edit:hover { background: #dbb7a6; }
+        .btn-delete:hover { background: #fccbbb; }
+
+        .empty-row td {
+            text-align: center;
+            padding: 30px;
+            color: #aa8574;
+            font-style: italic;
+            background: #fff3eb;
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            color: #9f7764;
+            font-weight: 500;
+        }
+
+        .counter {
+            background: #ffede5;
+            padding: 6px 22px;
+            border-radius: 100px;
+            border: 1px solid #ebccbf;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>📋 <span>pelanggaran</span> siswa</h1>
+    </div>
+
+    <!-- FORM INPUT dengan KELAS berurutan A-L (10 & 11) dan A-K (12) -->
+    <div class="form-panel">
+        <div class="form-grid">
+            <div class="input-group">
+                <label>👤 Nama Lengkap</label>
+                <input type="text" id="namaInput" placeholder="cth: Aisyah Putri" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>🏷️ Kelas</label>
+                <select id="kelasInput" size="1">
+                    <!-- Kelas 10 A-L (A sampai L) -->
+                    <optgroup label="Kelas 10 A-L">
+                        <option value="10 A">10 A</option>
+                        <option value="10 B">10 B</option>
+                        <option value="10 C">10 C</option>
+                        <option value="10 D">10 D</option>
+                        <option value="10 E">10 E</option>
+                        <option value="10 F">10 F</option>
+                        <option value="10 G">10 G</option>
+                        <option value="10 H">10 H</option>
+                        <option value="10 I">10 I</option>
+                        <option value="10 J">10 J</option>
+                        <option value="10 K">10 K</option>
+                        <option value="10 L">10 L</option>
+                    </optgroup>
+                    <!-- Kelas 11 A-L (A sampai L) -->
+                    <optgroup label="Kelas 11 A-L">
+                        <option value="11 A">11 A</option>
+                        <option value="11 B">11 B</option>
+                        <option value="11 C">11 C</option>
+                        <option value="11 D">11 D</option>
+                        <option value="11 E">11 E</option>
+                        <option value="11 F">11 F</option>
+                        <option value="11 G">11 G</option>
+                        <option value="11 H">11 H</option>
+                        <option value="11 I">11 I</option>
+                        <option value="11 J">11 J</option>
+                        <option value="11 K">11 K</option>
+                        <option value="11 L">11 L</option>
+                    </optgroup>
+                    <!-- Kelas 12 A-K (A sampai K) -->
+                    <optgroup label="Kelas 12 A-K">
+                        <option value="12 A" selected>12 A</option>
+                        <option value="12 B">12 B</option>
+                        <option value="12 C">12 C</option>
+                        <option value="12 D">12 D</option>
+                        <option value="12 E">12 E</option>
+                        <option value="12 F">12 F</option>
+                        <option value="12 G">12 G</option>
+                        <option value="12 H">12 H</option>
+                        <option value="12 I">12 I</option>
+                        <option value="12 J">12 J</option>
+                        <option value="12 K">12 K</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>⚡ Jenis Pelanggaran</label>
+                <select id="jenisInput">
+                    <option value="Terlambat">⏰ Terlambat</option>
+                    <option value="Seragam tidak rapi">👕 Seragam tidak rapi</option>
+                    <option value="Membawa HP">📱 Membawa HP</option>
+                    <option value="Berkelahi">🤕 Berkelahi</option>
+                    <option value="Bolos">🏃 Bolos</option>
+                    <option value="Lainnya">🌀 Lainnya</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>📅 Waktu</label>
+                <input type="datetime-local" id="waktuInput" value="2025-04-01T08:00">
+            </div>
+            <div class="input-group" style="justify-self: end;">
+                <button class="btn-primary" id="tambahBtn">
+                    <span>➕</span> Tambah
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH & RESET -->
+    <div class="table-tools">
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="Cari nama / pelanggaran...">
+            <button id="searchBtn">Cari</button>
+        </div>
+        <button class="btn-secondary" id="resetBtn">⟲ Tampilkan semua</button>
+    </div>
+
+    <!-- TABEL DATA PELANGGARAN (AWAL KOSONG) -->
+    <div class="table-responsive">
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Jenis Pelanggaran</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- akan diisi oleh javascript, awalnya kosong -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- JUMLAH PELANGGARAN -->
+    <div class="footer-info">
+        <div class="counter" id="jumlahData">Total pelanggaran: 0</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== DATA AWAL KOSONG (TIDAK ADA RIWAYAT) ==========
+        let pelanggaranList = [];  // Sesuai permintaan: tidak ada riwayat pelanggaran
+
+        // state edit
+        let editingId = null;
+
+        // ========== ELEMEN DOM ==========
+        const tabelBody = document.getElementById('tableBody');
+        const inputNama = document.getElementById('namaInput');
+        const selectKelas = document.getElementById('kelasInput');
+        const selectJenis = document.getElementById('jenisInput');
+        const inputWaktu = document.getElementById('waktuInput');
+        const tambahBtn = document.getElementById('tambahBtn');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const jumlahSpan = document.getElementById('jumlahData');
+
+        // ========== FUNGSI RENDER ==========
+        function renderTable(dataArray) {
+            const data = dataArray || pelanggaranList; 
+            tabelBody.innerHTML = '';
+
+            if (data.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.className = 'empty-row';
+                emptyRow.innerHTML = '<td colspan="5">🌸 Belum ada catatan pelanggaran. Tambahkan data baru 🌸</td>';
+                tabelBody.appendChild(emptyRow);
+            } else {
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    
+                    // format waktu: ganti T dengan spasi + titik
+                    let waktuTampil = item.waktu.replace('T', ' · ');
+                    
+                    row.innerHTML = `
+                        <td><strong>${escapeHtml(item.nama)}</strong></td>
+                        <td>${escapeHtml(item.kelas)}</td>
+                        <td>${escapeHtml(item.jenis)}</td>
+                        <td>${escapeHtml(waktuTampil)}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-edit" data-id="${item.id}">✎ Edit</button>
+                                <button class="btn-delete" data-id="${item.id}">✖ Hapus</button>
+                            </div>
+                        </td>
+                    `;
+                    tabelBody.appendChild(row);
+                });
+            }
+
+            // Update jumlah data
+            jumlahSpan.innerText = `Total pelanggaran: ${pelanggaranList.length}`;
+        }
+
+        // escape HTML sederhana
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe.replace(/[&<>"]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                if (m === '"') return '&quot;';
+                return m;
+            });
+        }
+
+        // ========== TAMBAH / UPDATE DATA ==========
+        function tambahAtauUpdate() {
+            const nama = inputNama.value.trim();
+            const kelas = selectKelas.value;   // sudah sesuai (10 A, 10 B, ..., 12 K)
+            const jenis = selectJenis.value;
+            const waktu = inputWaktu.value;
+
+            if (!nama) {
+                alert('Nama siswa harus diisi!');
+                return;
+            }
+            if (!waktu) {
+                alert('Pilih waktu pelanggaran!');
+                return;
+            }
+
+            if (editingId) {
+                // update data yang ada
+                const index = pelanggaranList.findIndex(p => p.id === editingId);
+                if (index !== -1) {
+                    pelanggaranList[index] = {
+                        ...pelanggaranList[index],
+                        nama: nama,
+                        kelas: kelas,
+                        jenis: jenis,
+                        waktu: waktu
+                    };
+                }
+                editingId = null;
+                tambahBtn.innerHTML = '<span>➕</span> Tambah';
+            } else {
+                // tambah baru
+                const newId = 'id-' + Date.now() + '-' + Math.random().toString(36).substr(2, 8);
+                pelanggaranList.push({
+                    id: newId,
+                    nama: nama,
+                    kelas: kelas,
+                    jenis: jenis,
+                    waktu: waktu
+                });
+            }
+
+            // reset form
+            inputNama.value = '';
+            selectKelas.value = '12 A';   // default 12 A (sesuai option selected)
+            selectJenis.value = 'Terlambat';
+            
+            // set waktu ke sekarang
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            inputWaktu.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+
+            // kosongkan pencarian dan tampilkan semua data
+            searchInput.value = '';
+            renderTable(pelanggaranList);
+        }
+
+        // ========== HANDLE EDIT ==========
+        function handleEdit(id) {
+            const item = pelanggaranList.find(p => p.id === id);
+            if (!item) return;
+
+            inputNama.value = item.nama;
+            selectKelas.value = item.kelas;   // kelas akan otomatis terpilih
+            selectJenis.value = item.jenis;
+            inputWaktu.value = item.waktu;
+
+            editingId = item.id;
+            tambahBtn.innerHTML = '<span>✏️</span> Perbarui';
+        }
+
+        // ========== HANDLE DELETE ==========
+        function handleDelete(id) {
+            if (confirm('Hapus data pelanggaran ini?')) {
+                pelanggaranList = pelanggaranList.filter(p => p.id !== id);
+                if (editingId === id) {
+                    // jika yang dihapus adalah data yang sedang diedit, reset form
+                    editingId = null;
+                    tambahBtn.innerHTML = '<span>➕</span> Tambah';
+                    inputNama.value = '';
+                    selectKelas.value = '12 A';
+                    selectJenis.value = 'Terlambat';
+                    const now = new Date();
+                    inputWaktu.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}T${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+                }
+                // tetap tampilkan semua data, reset search
+                searchInput.value = '';
+                renderTable(pelanggaranList);
+            }
+        }
+
+        // ========== FUNGSI CARI (filter) ==========
+        function cariData() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            if (keyword === '') {
+                renderTable(pelanggaranList);
+                return;
+            }
+
+            const filtered = pelanggaranList.filter(item => 
+                item.nama.toLowerCase().includes(keyword) || 
+                item.jenis.toLowerCase().includes(keyword) ||
+                item.kelas.toLowerCase().includes(keyword)
+            );
+            renderTable(filtered);
+        }
+
+        // ========== RESET FILTER ==========
+        function resetFilter() {
+            searchInput.value = '';
+            renderTable(pelanggaranList);
+        }
+
+        // ========== EVENT LISTENERS ==========
+        tambahBtn.addEventListener('click', tambahAtauUpdate);
+
+        // delegasi event untuk tombol edit & hapus (via tbody)
+        tabelBody.addEventListener('click', (e) => {
+            const target = e.target;
+            if (target.classList.contains('btn-edit')) {
+                const id = target.getAttribute('data-id');
+                handleEdit(id);
+            } else if (target.classList.contains('btn-delete')) {
+                const id = target.getAttribute('data-id');
+                handleDelete(id);
+            }
+        });
+
+        searchBtn.addEventListener('click', cariData);
+        resetBtn.addEventListener('click', resetFilter);
+
+        // tekan enter di search input
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                cariData();
+            }
+        });
+
+        // render awal (kosong)
+        renderTable(pelanggaranList);
+
+        // set default waktu ke sekarang
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        inputWaktu.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+    })();
+</script>
+</body>
+</html>
